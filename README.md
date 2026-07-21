@@ -2,9 +2,10 @@
 
 > ## EN
 
-## This project is based on ssloy's work [tiniraycaster](https://github.com/ssloy/tinyraycaster/wiki)
+## This project is based on ssloy's work ([tiniraycaster](https://github.com/ssloy/tinyraycaster/wiki))
 
 ## Progress (so far)
+
 
 > 1. [x] Part 1 (image/map renderer)
 > 2. [ ] Part 2 (texturing walls)
@@ -31,11 +32,19 @@ Some things are hardcoded there, namely the output images' names, do not forget.
 
 **Map:** must implement a way to get different maps saved and running, not sure how that will go, but I take it's not so difficult.
 
+
+**WIP:**
+
+ - implemented a way to display the player's surroundings with make ("make display")
+ - maybe will do a video generator of that.
+
+
+
 ---
 
 > ## PT
 
-## Esse projeto é baseado no trabalho de ssloy [tiniraycaster](https://github.com/ssloy/tinyraycaster/wiki)
+## Esse projeto é baseado no trabalho de ssloy ([tiniraycaster](https://github.com/ssloy/tinyraycaster/wiki))
 
 ## Progresso (até agora)
 
@@ -62,11 +71,24 @@ gritantes ou não.
 
 **Mapa:** tem que dar um jeito de salvar e rodar os mapas no código, vai ser um inferno esse gerenciador de arquivos. 
 
+**Em Progresso:**
+
+ - tem uma animação do personagem rodando agora, não consta no projeto base porque só um louco faria uma animação de debug no
+terminal. Eu digo isso, mas o processo é relativamente fácil (se você for masoquista), roda com "make display".
+ - talvez faça um vídeo com isso, se o decoder do ffmpeg colaborar.
+
 ---
 ---
 
-> # Current Map | Mapa Atual
-> ![map.jpg, if you're reading this, there is no current map (or I messed up somewhere, probs)](out.jpg)
+> # Current State | Estado Atual
+
+> ### Desc:
+>
+> First frame rendered.
+> 
+> primeiro frame renderizado.
+>
+> ![map.jpg, if you're reading this, there is no current map (or I messed up somewhere, probs)](imgs/frames/output_frames/00000.ppm.jpg)
 
 
 
@@ -81,6 +103,6 @@ gritantes ou não.
 
 
 
-<p style = "text-align: right"> ~A. A. <p>
+~~\~A.A.~~
 
 
