@@ -54,7 +54,7 @@ void draw_rectangle(std::vector<uint32_t> &img, const size_t img_w, const size_t
 
 
 int main() {
-    const size_t win_w = 512; // image width
+    const size_t win_w = 1024; // image width
     const size_t win_h = 512; // image height
     std::vector<uint32_t> framebuffer(win_w*win_h, 225); // the image itself, initialized to white (-ish)
 
@@ -82,10 +82,13 @@ int main() {
     float player_x =  6.8; // og  3.456;  player x position
     float player_y =  8.4; // og 2.345;  player y position
     float player_a = 1.523; // palyer's view direction
+    
     const float fov = M_PI/3.; // field of view
     const size_t color_sections = 3;
     const size_t color_hues = 3;
     const size_t ncolors = color_hues * color_sections + 1; // +1 for grey (??)
+  
+
     vector<uint32_t> colors(ncolors);
     for (size_t i=0; i<ncolors; i++) {
 
@@ -116,7 +119,7 @@ int main() {
         }
     }
 
-    const size_t rect_w = win_w/map_w;
+   const size_t rect_w = win_w/(map_w*2);
     const size_t rect_h = win_h/map_h;
     
     for (size_t frame=0; frame<360; frame++) {
@@ -148,9 +151,9 @@ int main() {
 
 
      for (size_t i=0; i<win_w; i++) { // draw the visibility cone
-        float angle = player_a-fov/2 + fov*i/float(win_w);
+        float angle = player_a-fov/2 + fov*i/float(win_w/2);
             
-	    for (float t=0; t<30; t+=.005) {
+	    for (float t=0; t<60; t+=.005) {
                 float cx = player_x + t*cos(angle);
                 float cy = player_y + t*sin(angle);
 		size_t pix_x = cx*rect_w;

@@ -3,14 +3,7 @@ SRC = tiny_ray_caster.cpp
 OUT = image_output
 hellomake: $(SRC)
 	@$(CC) $(SRC) -o $(OUT); \
-	echo "Output file [$(OUT)] generated. Run file (this will display the first frame)? [y/n]"; \
-	read runfile; \
-	if [ "$$runfile" = "y" ]; then \
-		./$(OUT); \
-		magick imgs/frames/00000.ppm out.jpg; \
-		catimg out.jpg; \
-	fi;
-
+	echo "Output file [$(OUT)] generated and executed";
 
 display:
 	@cd imgs/frames; \
@@ -22,7 +15,7 @@ display:
 		done; \
 	printf "\033[?1049h\e[?25l"; \
 	i=0; \
-	while [ $$i -le 360 ]; do \
+	while [ $$i -le 180 ]; do \
 	for frame in output_frames/*; \
 		do printf "\033[H%b\n";\
 		catimg -H 110 $$frame; \
@@ -45,3 +38,8 @@ clean:
 	cd ../../; \
 	echo "$(OUT) and image files deleted.";
 
+run:
+	@@make clean ; \
+	make; \
+	make display;
+	
