@@ -1,11 +1,14 @@
 CC = g++
 SRC = tiny_ray_caster.cpp
 OUT = image_output
+OUTIMG = out
 hellomake: $(SRC)
-	@$(CC) $(SRC) -o $(OUT); \
+	@$(CC) $(SRC) -g -o $(OUT); \
+	./$(OUT); \
 	echo "Output file [$(OUT)] generated and executed";
 
-display:
+
+animation:
 	@cd imgs/frames; \
 	if [ ! -d "output_frames" ]; then \
 		mkdir output_frames; \
@@ -26,16 +29,19 @@ display:
 	clear; \
         cd ../../;	
 
-record:
-	@cd imgs/frames/output_frames;
-	ffmpeg -r 10 -vcodec libx264 -crf 18 -pix_fmt yuv420p \
-       -i 0%04d.png ../../../recording.mp4
+display:
+	@cd imgs; \
+	magick "out.ppm" "out.jpg"; \
+       	catimg -H 110 "out.jpg"; \
+	cd ../;	
 
 clean: 
 	@cd images/frames; \
 	rm -rf out.jpg; \
 	find . -name "*.ppm" -type f -delete; \
-	cd ../../; \
+	cd output_frames; \
+	find . -name "*.jpg" -type f -delete; \
+	cd ../../../; \
 	echo "$(OUT) and image files deleted.";
 
 run:
