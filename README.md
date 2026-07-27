@@ -8,7 +8,7 @@
 
 
 > 1. [x] Part 1 (image/map renderer)
-> 2. [ ] Part 2 (texturing walls)
+> 2. [x] Part 2 (texturing walls)
 > 3. [ ] Part 3 (populating the world)
 > 4. [ ] Part 4 (SDL)
 
@@ -16,6 +16,10 @@
 
 The base project is being modified and built upon, some files and code may not be present in the original
 or may be heavily altered
+
+I am yet to implement the actual refactoring of the current source code.
+
+There are 3 main files now, 2 of which are headers (for rendering and configuration) and the main file (tiny\_ray\_caster.cpp)
 
 **Makefile:** the makefile is working (suprisingly), it does not contain the installation of its dependencies yet.
 Some things are hardcoded there, namely the output images' names, do not forget.
@@ -32,11 +36,16 @@ Some things are hardcoded there, namely the output images' names, do not forget.
 
 **Map:** must implement a way to get different maps saved and running, not sure how that will go, but I take it's not so difficult.
 
+The current map is a simple arena, this needs to be changed
+
 
 **WIP:**
 
  - implemented a way to display the player's surroundings with make ("make display")
  - maybe will do a video generator of that.
+ - "settings.h" looks like a good foundation for a future map loader.
+ - Animations, people, animations! Use `make animation` to run a 360 view of the map!
+ - Must fix the magic numbers and arbitrary selections
 
 
 
@@ -49,7 +58,7 @@ Some things are hardcoded there, namely the output images' names, do not forget.
 ## Progresso (até agora)
 
 > 1. [x] Parte 1 (renderizador de mapa e imagens)
-> 2. [ ] Parte 2 (colocando textura nas paredes)
+> 2. [x] Parte 2 (colocando textura nas paredes)
 > 3. [ ] Parte 3 (populando mundo)
 > 4. [ ] Parte 4 (SDL)
 
@@ -88,7 +97,7 @@ terminal. Eu digo isso, mas o processo é relativamente fácil (se você for mas
 > 
 > primeiro frame renderizado.
 >
-> ![map.jpg, if you're reading this, there is no current map (or I messed up somewhere, probs)](imgs/frames/output_frames/00000.ppm.jpg)
+> ![map.jpg, if you're reading this, there is no current map (or I messed up somewhere, probs)](imgs/out.jpg)
 
 
 

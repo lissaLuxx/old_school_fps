@@ -99,9 +99,15 @@ bool load_texture(const std::string filename, std::vector<uint32_t> &texture, si
 // render functions
 
 
+void render_player(vector<uint32_t> &framebuffer, float player_x, float player_y){
+
+	draw_rectangle(framebuffer, win_w, win_h, player_x*rect_w, player_y*rect_h, 5, 5, pack_color(PLAYER_COLOR));	    
+
+}
+
 void render_map_blank(vector<uint32_t> &framebuffer){
 
-	framebuffer = vector<uint32_t> (win_h * win_w, pack_color(225, 225, 225));
+	framebuffer = vector<uint32_t> (win_h * win_w, pack_color(GREY_RGB));
 
 }
 
@@ -135,8 +141,7 @@ void render_frame(vector<uint32_t> &framebuffer, vector<uint32_t> &walltext, siz
             int pix_y = cy*rect_h;
 
             framebuffer[pix_x + pix_y*win_w] = pack_color(160, 160, 160); // this draws the visibility cone
-      	    draw_rectangle(framebuffer, win_w, win_h, player_x*rect_w, player_y*rect_h, 5, 5, pack_color(255, 255, 255));	    
-		
+	    render_player(framebuffer, player_x, player_y);		
 
             if (map[int(cx)+int(cy)*map_w]!=' ') { // our ray touches a wall, so draw the vertical column to create an illusion of 3D
                 size_t texid = map[int(cx)+int(cy)*map_w] - '0';
